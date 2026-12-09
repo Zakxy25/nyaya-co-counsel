@@ -1,0 +1,41 @@
+# Old-law → new-law crosswalk (proposal §9.0, §9.4).
+#
+# STATUS: SEED DATA. Every row has `verified: false` until a legal SME checks it against the
+# official MHA comparison tables and the gazetted Acts. The engine reports unverified rows
+# with a warning, and eval treats them as non-authoritative.
+#
+# mapping_type: one_to_one | split | merged | modified | replaced | repealed | new
+version: 0.1.0-seed
+transition_date: 2024-07-01
+rows:
+  # ---------------- IPC → BNS (substantive)
+  - {old: "IPC:34",   new: ["BNS:3(5)"],    subject: "Acts done in furtherance of common intention", mapping_type: one_to_one, verified: false}
+  - {old: "IPC:120B", new: ["BNS:61(2)"],   subject: "Punishment of criminal conspiracy",          mapping_type: one_to_one, verified: false}
+  - {old: "IPC:302",  new: ["BNS:103"],     subject: "Murder (punishment)",                         mapping_type: one_to_one, verified: false}
+  - {old: "IPC:304",  new: ["BNS:105"],     subject: "Culpable homicide not amounting to murder",  mapping_type: one_to_one, verified: false}
+  - {old: "IPC:304A", new: ["BNS:106(1)"],  subject: "Causing death by negligence",                 mapping_type: modified,   verified: false}
+  - {old: "IPC:304B", new: ["BNS:80"],      subject: "Dowry death",                                 mapping_type: one_to_one, verified: false}
+  - {old: "IPC:307",  new: ["BNS:109"],     subject: "Attempt to murder",                           mapping_type: one_to_one, verified: false}
+  - {old: "IPC:376",  new: ["BNS:64"],      subject: "Punishment for rape",                         mapping_type: one_to_one, verified: false}
+  - {old: "IPC:379",  new: ["BNS:303(2)"],  subject: "Punishment for theft",                        mapping_type: modified,   verified: false}
+  - {old: "IPC:405",  new: ["BNS:316(1)"],  subject: "Criminal breach of trust (definition)",       mapping_type: one_to_one, verified: false}
+  - {old: "IPC:406",  new: ["BNS:316(2)"],  subject: "Criminal breach of trust (punishment)",       mapping_type: one_to_one, verified: false}
+  - {old: "IPC:415",  new: ["BNS:318(1)"],  subject: "Cheating (definition)",                       mapping_type: one_to_one, verified: false}
+  - {old: "IPC:420",  new: ["BNS:318(4)"],  subject: "Cheating and dishonestly inducing delivery of property", mapping_type: one_to_one, verified: false}
+  - {old: "IPC:498A", new: ["BNS:85", "BNS:86"], subject: "Cruelty by husband or relatives",        mapping_type: split,      verified: false}
+  - {old: "IPC:124A", new: ["BNS:152"],     subject: "Sedition → acts endangering sovereignty, unity and integrity", mapping_type: replaced, verified: false}
+  - {old: "IPC:377",  new: [],              subject: "Unnatural offences (no BNS counterpart)",     mapping_type: repealed,   verified: false}
+  - {old: null,       new: ["BNS:111"],     subject: "Organised crime (new offence)",               mapping_type: new,        verified: false}
+  # ---------------- CrPC → BNSS (procedure)
+  - {old: "CrPC:41A", new: ["BNSS:35(3)"],  subject: "Notice of appearance before police officer",  mapping_type: modified,   verified: false}
+  - {old: "CrPC:125", new: ["BNSS:144"],    subject: "Maintenance of wives, children and parents",  mapping_type: one_to_one, verified: false}
+  - {old: "CrPC:154", new: ["BNSS:173"],    subject: "Information in cognizable cases (FIR)",       mapping_type: modified,   verified: false}
+  - {old: "CrPC:156(3)", new: ["BNSS:175(3)"], subject: "Magistrate's power to order investigation", mapping_type: modified,  verified: false}
+  - {old: "CrPC:164", new: ["BNSS:183"],    subject: "Recording of confessions and statements",     mapping_type: modified,   verified: false}
+  - {old: "CrPC:313", new: ["BNSS:351"],    subject: "Power to examine the accused",                mapping_type: one_to_one, verified: false}
+  - {old: "CrPC:438", new: ["BNSS:482"],    subject: "Anticipatory bail",                           mapping_type: modified,   verified: false}
+  - {old: "CrPC:439", new: ["BNSS:483"],    subject: "Special powers of High Court / Sessions Court regarding bail", mapping_type: one_to_one, verified: false}
+  - {old: "CrPC:482", new: ["BNSS:528"],    subject: "Saving of inherent powers of High Court",     mapping_type: one_to_one, verified: false}
+  # ---------------- IEA → BSA (evidence)
+  - {old: "IEA:25",   new: ["BSA:23"],      subject: "Confession to police officer not to be proved", mapping_type: merged,   verified: false}
+  - {old: "IEA:65B",  new: ["BSA:63"],      subject: "Admissibility of electronic records",         mapping_type: modified,   verified: false}

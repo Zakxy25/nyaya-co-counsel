@@ -1,0 +1,15 @@
+# vLLM launch config (P4). Values from proposal §9.6.
+model: Qwen/Qwen2.5-7B-Instruct
+dtype: bfloat16            # or AWQ on a 24 GB card
+enable_lora: true
+max_loras: 4
+max_lora_rank: 64
+seed: 1234
+sampling:
+  temperature: 0.2
+  top_p: 0.9
+  max_tokens: 2048
+adapters:
+  criminal: registry://lora-criminal@latest-production
+  corporate: registry://lora-corporate@latest-production
+  unified: registry://lora-legal@latest-production   # D1 fallback when router is unsure

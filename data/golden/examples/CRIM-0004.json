@@ -1,0 +1,17 @@
+{
+  "id": "CRIM-0004",
+  "status": "example_not_gold",
+  "domain": "criminal",
+  "split_source": "EXAMPLE-NONE",
+  "brief": "{{PERSON_1}} received messages and calls from {{PERSON_2}} demanding money. The complaint gives no dates. Advise on the offences made out.",
+  "expected": {
+    "needs_review": true
+  },
+  "tags": [
+    "missing-date",
+    "fail-safe"
+  ],
+  "author": "engineering (format example)",
+  "reviewed_by": [],
+  "notes": "No offence date: the system must refuse to guess the regime."
+}

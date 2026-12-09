@@ -1,0 +1,33 @@
+# Relief → provision table: what the client is asking for, and which section gives the court
+# that power. A brief that asks to "quash the FIR" names no section, and the section's own text
+# ("inherent powers ... abuse of the process") shares no words with the request, so search
+# alone does not find it.
+#
+# Each row points at an OLD-law section in crosswalk.yaml. The pipeline treats a match as an
+# implied section in issue, so the crosswalk supplies the new-law counterpart (CrPC:482 →
+# BNSS:528) and the regime decision says which one governs.
+#
+# STATUS: SEED DATA. Every row has `verified: false` until a legal SME checks the patterns and
+# the provision. Patterns are case-insensitive Python regular expressions.
+version: 0.1.0-seed
+rows:
+  - relief: "Quashing of FIR or criminal proceedings (inherent powers of the High Court)"
+    patterns: ['\bquash(?:ing|ed|es)?\b', '\binherent powers?\b']
+    section: "CrPC:482"
+    verified: false
+  - relief: "Anticipatory bail"
+    patterns: ['\banticipatory bail\b', '\bpre-arrest bail\b', '\bapprehend(?:s|ing)? arrest\b']
+    section: "CrPC:438"
+    verified: false
+  - relief: "Regular bail from the High Court or Court of Session"
+    patterns: ['(?<!anticipatory )(?<!pre-arrest )\bbail\b']
+    section: "CrPC:439"
+    verified: false
+  - relief: "Maintenance of wife, children or parents"
+    patterns: ['\bmaintenance\b']
+    section: "CrPC:125"
+    verified: false
+  - relief: "Admissibility of electronic records (certificate)"
+    patterns: ['\belectronic (?:record|evidence)s?\b', '\b65B\b', '\bCCTV\b', '\bWhatsApp\b']
+    section: "IEA:65B"
+    verified: false

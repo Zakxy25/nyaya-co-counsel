@@ -1,0 +1,24 @@
+{"id": "R01", "acts": ["BNS", "BNSS", "BSA"], "query": "{{PERSON_1}} states that on 15 August 2025 {{PERSON_2}} induced him to transfer Rs. 12 lakh for a land deal that never existed. An FIR was registered alleging cheating. {{PERSON_2}} seeks to quash the FIR, claiming it is a civil dispute.", "expected": ["BNS:318", "BNSS:528"]}
+{"id": "R02", "acts": ["BNS", "BNSS", "BSA"], "query": "My client fears the police will arrest him any day for a non-bailable offence and wants protection from arrest in advance.", "expected": ["BNSS:482"]}
+{"id": "R03", "acts": ["BNS", "BNSS", "BSA"], "query": "The accused is in jail; the Sessions Court refused to release him, so we will approach the High Court to get him out pending trial.", "expected": ["BNSS:483"]}
+{"id": "R04", "acts": ["BNS", "BNSS", "BSA"], "query": "{{PERSON_1}} stabbed {{PERSON_2}} intending to kill him and {{PERSON_2}} died in hospital. What is the punishment?", "expected": ["BNS:103"]}
+{"id": "R05", "acts": ["BNS", "BNSS", "BSA"], "query": "A young wife died of burns within three years of her wedding; her parents say the in-laws kept demanding more money and a car.", "expected": ["BNS:80"]}
+{"id": "R06", "acts": ["BNS", "BNSS", "BSA"], "query": "The employee took laptops from the office storeroom without permission and sold them.", "expected": ["BNS:303"]}
+{"id": "R07", "acts": ["BNS", "BNSS", "BSA"], "query": "The company's accountant was given client funds to hold and instead spent them on himself.", "expected": ["BNS:316"]}
+{"id": "R08", "acts": ["BNS", "BNSS", "BSA"], "query": "We want to rely on WhatsApp chats and CCTV footage at trial. What certificate is needed for these to be admitted?", "expected": ["BSA:63"]}
+{"id": "R09", "acts": ["BNS", "BNSS", "BSA"], "query": "The accused admitted guilt while in police custody, but before no magistrate. Can that admission be used against him?", "expected": ["BSA:23"]}
+{"id": "R10", "acts": ["BNS", "BNSS", "BSA"], "query": "The police station refused to write down my complaint about a serious crime. How do I get the complaint recorded?", "expected": ["BNSS:173"]}
+{"id": "R11", "acts": ["BNS", "BNSS", "BSA"], "query": "Police will not investigate, so the complainant wants the magistrate to direct an investigation.", "expected": ["BNSS:175"]}
+{"id": "R12", "acts": ["BNS", "BNSS", "BSA"], "query": "Her husband and his mother have harassed and tormented her for years to make her bring money from her parents.", "expected": ["BNS:85", "BNS:86"]}
+{"id": "R13", "acts": ["BNS", "BNSS", "BSA"], "query": "The neighbour threatened to burn down my house and harm my family unless I withdraw the case.", "expected": ["BNS:351"]}
+{"id": "R14", "acts": ["IBC", "CA2013"], "query": "A supplier's invoices of Rs. 2 crore remain unpaid; we sent a demand for payment and got no reply after ten days. Can we start insolvency against the buyer?", "expected": ["IBC:9", "IBC:8"]}
+{"id": "R15", "acts": ["IBC", "CA2013"], "query": "The bank lent Rs. 50 crore to the company, which has defaulted on repayment. The bank wants to start insolvency proceedings.", "expected": ["IBC:7"]}
+{"id": "R16", "acts": ["IBC", "CA2013"], "query": "Once insolvency starts, can creditors still sue the company or seize its property?", "expected": ["IBC:14"]}
+{"id": "R17", "acts": ["IBC", "CA2013"], "query": "A promoter whose account was declared a non-performing asset wants to bid for the company in the resolution process. Is he barred?", "expected": ["IBC:29A"]}
+{"id": "R18", "acts": ["IBC", "CA2013"], "query": "How many days does the resolution process have to finish, and can that period be extended?", "expected": ["IBC:12"]}
+{"id": "R19", "acts": ["IBC", "CA2013"], "query": "The company has not filed its annual returns for three years in a row. Can its directors be appointed to other company boards?", "expected": ["CA2013:164"]}
+{"id": "R20", "acts": ["IBC", "CA2013"], "query": "Minority shareholders say the majority is running the company unfairly and against their interests. Where can they seek relief?", "expected": ["CA2013:241", "CA2013:242"]}
+{"id": "R21", "acts": ["IBC", "CA2013"], "query": "The company wants to buy goods from a firm owned by the managing director's brother. What approvals are needed?", "expected": ["CA2013:188"]}
+{"id": "R22", "acts": ["IBC", "CA2013"], "query": "Our company's net profit crossed Rs. 5 crore. Do we have to spend part of it on social welfare activities?", "expected": ["CA2013:135"]}
+{"id": "R23", "acts": ["IBC", "CA2013"], "query": "The company wants to give an interest-free loan to one of its directors.", "expected": ["CA2013:185"]}
+{"id": "R24", "acts": ["IBC", "CA2013"], "query": "Directors falsified the company's accounts to deceive investors and creditors. What penalty applies?", "expected": ["CA2013:447"]}

@@ -1,0 +1,27 @@
+{
+  "id": "CORP-0002",
+  "status": "example_not_gold",
+  "domain": "corporate",
+  "split_source": "EXAMPLE-NONE",
+  "brief": "{{ORGANIZATION_1}} is owed Rs. 50 lakh by {{ORGANIZATION_2}}; default on 10 January 2025. Demand notice delivered 01.02.2025; client wants to file under section 9 on 05.02.2025.",
+  "expected": {
+    "ibc": {
+      "section": 9,
+      "default_date": "2025-01-10",
+      "default_amount_inr": 5000000,
+      "filing_date": "2025-02-05",
+      "demand_notice_delivered": "2025-02-01",
+      "maintainable": false,
+      "blocker_keywords": [
+        "threshold",
+        "10-day"
+      ]
+    }
+  },
+  "tags": [
+    "ibc-s9",
+    "non-maintainable"
+  ],
+  "author": "engineering (format example)",
+  "reviewed_by": []
+}

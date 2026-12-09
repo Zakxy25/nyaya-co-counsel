@@ -1,0 +1,10 @@
+# Release gates from proposal §3.3. eval harness reads these; do not hard-code thresholds elsewhere.
+gates:
+  citation_existence: {min: 0.99}
+  citation_support: {min: 0.90}
+  regime_correctness: {min: 0.95}
+  irac_compliance: {min: 1.00, hard: true}
+  pii_integrity: {min: 1.00, hard: true}
+  expert_rubric_mean: {min: 4.0}
+  p95_latency_s: {max: 25}
+  general_benchmark_regression_pts: {max: 2}

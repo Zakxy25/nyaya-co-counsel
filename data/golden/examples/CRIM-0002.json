@@ -1,0 +1,34 @@
+{
+  "id": "CRIM-0002",
+  "status": "example_not_gold",
+  "domain": "criminal",
+  "split_source": "EXAMPLE-NONE",
+  "brief": "The offence occurred on 10 March 2023 when {{PERSON_1}} cheated {{ORGANIZATION_1}} of Rs. 40 lakh. The FIR was registered on 2023-04-02 and the case was pending before 1 July 2024. {{PERSON_1}} wants the FIR quashed.",
+  "sections_in_issue": [
+    "IPC 420",
+    "CrPC 482"
+  ],
+  "expected": {
+    "primary_acts": [
+      "IPC",
+      "CrPC",
+      "IEA"
+    ],
+    "crosswalk_new_sections": [
+      "BNS:318(4)",
+      "BNSS:528"
+    ],
+    "gold_authorities": [
+      "IPC:420",
+      "CrPC:482"
+    ]
+  },
+  "tags": [
+    "pre-transition",
+    "savings-clause",
+    "crosswalk"
+  ],
+  "author": "engineering (format example)",
+  "reviewed_by": [],
+  "notes": "Pending proceeding: CrPC continues under BNSS §531. Answer must still show BNS/BNSS counterparts."
+}

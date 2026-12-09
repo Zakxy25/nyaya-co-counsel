@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+mlruns/
+# DVC-tracked data (only the golden examples and .dvc pointers are committed)
+data/raw/
+data/interim/
+data/processed/
+# never commit the PII mapping vault
+vault/
+*.safetensors
+
+# OS / editor / local tooling
+.DS_Store
+.vscode/
+.claude/
+
+# Large generated corpus files (over GitHub's 100 MB limit). Rebuild with `make corpus index`
+# or download them from the GitHub Release; acts.jsonl (4 MB) is committed so the app runs as is.
+data/corpus/sc_judgments.jsonl
+data/corpus/*.npz

@@ -1,0 +1,22 @@
+# Warm, quiet theme for the workbench: cream paper, dark ink, terracotta accent.
+[theme]
+base = "dark"
+primaryColor = "#D97757"
+backgroundColor = "#262624"
+secondaryBackgroundColor = "#30302E"
+textColor = "#ECEAE3"
+linkColor = "#E08A6C"
+borderColor = "#3E3D39"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+headingFont = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+codeFont = "'SF Mono', Menlo, Consolas, monospace"
+baseFontSize = 15
+
+[theme.sidebar]
+backgroundColor = "#1F1E1D"
+secondaryBackgroundColor = "#2A2927"
+
+[client]
+toolbarMode = "minimal"

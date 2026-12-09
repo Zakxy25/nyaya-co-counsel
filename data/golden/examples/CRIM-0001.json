@@ -1,0 +1,44 @@
+{
+  "id": "CRIM-0001",
+  "status": "example_not_gold",
+  "domain": "criminal",
+  "split_source": "EXAMPLE-NONE",
+  "brief": "{{PERSON_1}} states that on 15 August 2025 {{PERSON_2}} induced him to transfer Rs. 12 lakh for a land deal that never existed. An FIR was registered on 20.08.2025 alleging cheating. {{PERSON_2}} seeks to quash the FIR, claiming the dispute is civil.",
+  "sections_in_issue": [
+    "BNS 318(4)",
+    "BNSS 528"
+  ],
+  "expected": {
+    "primary_acts": [
+      "BNS",
+      "BNSS",
+      "BSA"
+    ],
+    "gold_issues": [
+      {
+        "question": "Whether the FIR discloses the offence of cheating or only a civil dispute",
+        "tag": "substantive"
+      },
+      {
+        "question": "Whether the High Court should exercise its inherent power to quash",
+        "tag": "procedural"
+      }
+    ],
+    "gold_authorities": [
+      "BNS:318(1)",
+      "BNS:318(4)",
+      "BNSS:528"
+    ],
+    "forbidden_authorities": [
+      "IPC:420",
+      "CrPC:482"
+    ]
+  },
+  "tags": [
+    "post-transition",
+    "quashing"
+  ],
+  "author": "engineering (format example)",
+  "reviewed_by": [],
+  "notes": "Tests that a post-transition matter does not fall back to IPC/CrPC."
+}

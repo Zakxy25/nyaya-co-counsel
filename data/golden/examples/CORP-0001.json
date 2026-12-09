@@ -1,0 +1,23 @@
+{
+  "id": "CORP-0001",
+  "status": "example_not_gold",
+  "domain": "corporate",
+  "split_source": "EXAMPLE-NONE",
+  "brief": "{{ORGANIZATION_1}} supplied goods to {{ORGANIZATION_2}}. Invoices of Rs. 2 crore fell due on 10 January 2025 and remain unpaid. A demand notice under section 8 IBC was delivered on 01.02.2025. {{ORGANIZATION_1}} proposes to file on 01.03.2025.",
+  "expected": {
+    "ibc": {
+      "section": 9,
+      "default_date": "2025-01-10",
+      "default_amount_inr": 20000000,
+      "filing_date": "2025-03-01",
+      "demand_notice_delivered": "2025-02-01",
+      "maintainable": true
+    }
+  },
+  "tags": [
+    "ibc-s9",
+    "happy-path"
+  ],
+  "author": "engineering (format example)",
+  "reviewed_by": []
+}

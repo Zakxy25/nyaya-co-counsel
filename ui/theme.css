@@ -1,0 +1,78 @@
+/* Nyaya Co-Counsel: warm paper look. Colours match .streamlit/config.toml. */
+:root {
+  --ink: #ECEAE3;
+  --muted: #A6A399;
+  --paper: #262624;
+  --sand: #141413;
+  --line: #3E3D39;
+  --accent: #D97757;
+  --card: #30302E;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+/* centred reading column */
+.block-container { max-width: 800px; padding-top: 2.2rem; padding-bottom: 7rem; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* brand line */
+.ny-brand { display: flex; align-items: center; gap: .55rem; font-family: var(--serif);
+  font-size: 1.15rem; color: var(--ink); margin-bottom: .2rem; }
+.ny-mark { color: var(--accent); font-size: 1.35rem; line-height: 1; }
+.ny-tag { font-family: -apple-system, system-ui, sans-serif; font-size: .72rem;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
+  padding: .1rem .55rem; margin-left: .2rem; }
+
+/* welcome screen */
+.ny-hello { text-align: center; margin: 9vh 0 1.6rem; }
+.ny-hello h1 { font-family: var(--serif); font-weight: 400; font-size: 2.35rem;
+  color: var(--ink); letter-spacing: -.01em; margin: .4rem 0 .5rem; }
+.ny-hello .ny-mark { font-size: 2.1rem; }
+.ny-hello p { color: var(--muted); font-size: .95rem; max-width: 34rem; margin: 0 auto; }
+.ny-fine { color: var(--muted); font-size: .78rem; text-align: center; margin-top: .4rem; }
+
+/* suggestion chips */
+div[data-testid="stHorizontalBlock"] .stButton > button {
+  border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+  color: var(--ink); font-size: .85rem; padding: .35rem .9rem; box-shadow: none; }
+div[data-testid="stHorizontalBlock"] .stButton > button:hover {
+  border-color: var(--accent); color: var(--accent); background: var(--card); }
+
+/* chat: user turn as a sand bubble, no avatar; assistant turn flat */
+div[data-testid="stChatMessage"] { background: transparent; padding: .4rem 0; gap: .75rem; }
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  background: var(--sand); border-radius: 1rem; padding: .75rem 1.1rem;
+  box-sizing: border-box; width: auto; max-width: 88%; margin-left: auto;
+  overflow-wrap: anywhere; }
+[data-testid="stChatMessageAvatarUser"] { display: none; }
+[data-testid="stChatMessageAvatarAssistant"], [data-testid="stChatMessageAvatarCustom"] {
+  background: transparent; color: var(--accent); }
+
+/* IRAC answer headings: small serif caps instead of page-size headings */
+div[data-testid="stChatMessage"] h2 { font-family: var(--serif); font-size: 1.02rem;
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+  margin: 1.1rem 0 .35rem; padding: 0; }
+div[data-testid="stChatMessage"] h2 a { display: none; }   /* heading anchor links */
+div[data-testid="stChatMessage"] p, div[data-testid="stChatMessage"] li { line-height: 1.65; }
+code, div[data-testid="stChatMessage"] code { background: var(--sand); color: var(--ink);
+  border-radius: .35rem; padding: .05rem .3rem; font-size: .8em; }
+
+/* notices: quieter, compact */
+div[data-testid="stAlert"] { border-radius: .7rem; padding: .1rem .2rem; font-size: .86rem; }
+div[data-testid="stAlert"] p { line-height: 1.45; }
+div[data-testid="stExpander"] details { border-radius: .7rem; border-color: var(--line);
+  background: var(--card); }
+
+/* input box: rounded card at the bottom */
+div[data-testid="stBottom"] > div { background: var(--paper); }
+div[data-testid="stChatInput"] { border-radius: 1.1rem; border: 1px solid var(--line);
+  background: var(--card); box-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+div[data-testid="stChatInput"]:focus-within { border-color: #5A5852; }
+div[data-testid="stChatInput"] button { background: var(--accent); border-radius: .6rem; }
+div[data-testid="stChatInput"] button svg { fill: #FFFFFF; color: #FFFFFF; }
+
+/* sidebar */
+section[data-testid="stSidebar"] { border-right: 1px solid var(--line); }
+section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 {
+  font-family: var(--serif); font-weight: 500; }
+.ny-side-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted); margin: .9rem 0 .1rem; }

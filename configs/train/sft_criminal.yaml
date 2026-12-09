@@ -1,0 +1,28 @@
+# Stage B SFT starting point (proposal §10.4). Used from P3.
+base_model: Qwen/Qwen2.5-7B-Instruct
+adapter_name: lora-criminal
+method: qlora_nf4
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+optim:
+  lr: 2.0e-4
+  schedule: cosine
+  warmup_ratio: 0.03
+  epochs: 3
+  early_stopping_patience: 1
+  effective_batch: 32
+seq_len: 4096
+loss_masking: completion_only
+gradient_checkpointing: true
+neftune_noise_alpha: null      # ablate {null, 5}
+data:
+  mix:
+    sft_irac: 1.0
+    sft_crosswalk: 1.0
+    sft_refusal: 1.0
+    sft_pii: 1.0
+    general_replay_fraction: 0.07
+seed: 1234

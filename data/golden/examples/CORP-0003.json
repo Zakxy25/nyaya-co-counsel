@@ -1,0 +1,25 @@
+{
+  "id": "CORP-0003",
+  "status": "example_not_gold",
+  "domain": "corporate",
+  "split_source": "EXAMPLE-NONE",
+  "brief": "A bank, {{ORGANIZATION_1}}, seeks to initiate CIRP against {{ORGANIZATION_2}} for a Rs. 5 crore loan default dated 1 June 2020.",
+  "expected": {
+    "ibc": {
+      "section": 7,
+      "default_date": "2020-06-01",
+      "default_amount_inr": 50000000,
+      "filing_date": "2022-06-01",
+      "maintainable": false,
+      "blocker_keywords": [
+        "§10A"
+      ]
+    }
+  },
+  "tags": [
+    "ibc-s7",
+    "s10a"
+  ],
+  "author": "engineering (format example)",
+  "reviewed_by": []
+}

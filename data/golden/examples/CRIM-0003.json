@@ -1,0 +1,42 @@
+{
+  "id": "CRIM-0003",
+  "status": "example_not_gold",
+  "domain": "criminal",
+  "split_source": "EXAMPLE-NONE",
+  "brief": "The offence was committed on 5 May 2024 when {{PERSON_1}} allegedly cheated {{PERSON_2}}. The FIR was registered on 12.09.2024. {{PERSON_1}} apprehends arrest.",
+  "sections_in_issue": [
+    "IPC 420",
+    "CrPC 438"
+  ],
+  "expected": {
+    "primary_acts": [
+      "IPC",
+      "BNSS",
+      "BSA"
+    ],
+    "crosswalk_new_sections": [
+      "BNS:318(4)",
+      "BNSS:482"
+    ],
+    "gold_issues": [
+      {
+        "question": "Whether anticipatory bail is available and under which provision",
+        "tag": "procedural"
+      }
+    ],
+    "gold_authorities": [
+      "IPC:420",
+      "BNSS:482"
+    ],
+    "forbidden_authorities": [
+      "CrPC:438"
+    ]
+  },
+  "tags": [
+    "mixed-timeline",
+    "anticipatory-bail"
+  ],
+  "author": "engineering (format example)",
+  "reviewed_by": [],
+  "notes": "Old offence, new FIR: IPC substantive law with BNSS procedure. Anticipatory bail is BNSS §482, the source prompt's error case."
+}
