@@ -82,7 +82,9 @@ class Pipeline:
         if anon.detected:
             warnings.append(f"raw PII found and tokenised: {anon.detected}")
         safe_brief = anon.text
-        required = {t for t in token_inventory(safe_brief) if "PERSON" in t or "ORGANIZATION" in t}
+        # the parties the user tokenised themselves must survive; names the gateway masked on
+        # its own (a witness, a father's name) need not appear in the answer
+        required = {t for t in token_inventory(brief) if "PERSON" in t or "ORGANIZATION" in t}
 
         # ② analyze → ③ route → ④ regime
         facts = analyze(safe_brief)
@@ -176,7 +178,7 @@ class Pipeline:
             grounding = check_sources_cited(md, ctx) + check_figures(
                 md, ctx, safe_brief, regime_block
             )
-            pii = check_integrity(safe_brief, md, required=required)
+            pii = check_integrity(safe_brief, md, required=required, vault=anon.mapping)
             errors = irac_md.errors + cites.hard_failures + rule_errs + grounding + _pii_errors(pii)
             draft = resolve_ids(cites.cleaned_text, ctx)
             if not errors:

@@ -30,7 +30,8 @@ CORPUS_DIR = ROOT / "data" / "corpus"
 ACTS_NOTE = (
     "BNS, BNSS, BSA, IT Act 2000, IBC, Companies Act 2013, RERA 2016 and Consumer Protection Act "
     "2019, from India Code. The repealed IPC, CrPC "
-    "and Evidence Act are covered through the crosswalk."
+    "and Evidence Act are covered through a 1,329-row crosswalk taken from official government "
+    "comparison tables."
 )
 CORPORA: dict[str, tuple[tuple[Path, ...], str]] = {
     "Acts + Supreme Court judgments": (
@@ -142,7 +143,7 @@ with st.sidebar:
     show_real = st.toggle(
         "Show real values",
         value=False,
-        help="Re-identify IDs and numbers the privacy gateway replaced with placeholders. "
+        help="Re-identify names, addresses, IDs and numbers the privacy gateway replaced with placeholders. "
         "This happens only here in the UI; the model never sees them.",
     )
     side_label("Sources & search")

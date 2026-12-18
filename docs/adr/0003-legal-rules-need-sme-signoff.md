@@ -12,7 +12,7 @@ engineers:
 
 | Item | Location | Source to verify against |
 |---|---|---|
-| Crosswalk rows (28 seed rows, all `verified: false`) | `src/nyaya/knowledge/data/crosswalk.yaml` | MHA comparison tables; gazetted BNS/BNSS/BSA |
+| Crosswalk rows: now generated from two official tables and cross-checked (ADR 0004); `verified: false` until a lawyer reviews them | `src/nyaya/knowledge/data/crosswalk.yaml` | CAPT Bhopal and UP Police comparison tables; gazetted BNS/BNSS/BSA |
 | Substantive law follows offence date | `transition/engine.py` | Art. 20(1) Constitution; general principles |
 | Pending proceedings continue under CrPC | `transition/engine.py` | BNSS §531(2)(a) |
 | Evidence follows procedural position | `transition/engine.py` | BSA repeal-and-savings provision (§170) — **confirm** |
@@ -22,8 +22,8 @@ engineers:
 | 3-year limitation from default | `IBCRules` | IBC §238A; Limitation Act Art. 137 |
 | COVID exclusion 15 Mar 2020–28 Feb 2022, 90-day minimum | `IBCRules` | SC suo motu order dated 10 Jan 2022 |
 
-Unverified crosswalk rows add a warning to every answer that uses them. Before v1, an SME
-sets `verified: true` row by row in a reviewed pull request.
+Crosswalk rows that only one official table supports add a warning to every answer that uses
+them (ADR 0004). A lawyer can still set `verified: true` row by row in a reviewed pull request.
 
 ## Known gaps (not modelled yet)
 Continuing offences (routed to review), acknowledgment of debt (Limitation Act §18), part

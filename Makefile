@@ -1,4 +1,4 @@
-.PHONY: install lint typecheck test eval-lite eval-retrieval corpus index ci ui clean
+.PHONY: install lint typecheck test eval-lite eval-retrieval corpus crosswalk index ci ui clean
 
 install:
 	uv sync --extra dev || pip install -e ".[dev]"
@@ -23,6 +23,9 @@ eval-retrieval:
 corpus:
 	python -m nyaya.ingestion.indiacode
 	python -m nyaya.ingestion.sc_judgments build
+
+crosswalk:
+	python -m nyaya.ingestion.crosswalk_tables
 
 index:
 	python -m nyaya.retrieval.hybrid data/corpus/acts.jsonl data/corpus/sc_judgments.jsonl

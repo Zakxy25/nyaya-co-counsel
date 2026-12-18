@@ -27,17 +27,45 @@ class MappingType(StrEnum):
     NEW = "new"
 
 
+class RowSource(StrEnum):
+    OFFICIAL_TABLE = "official_table"  # copied from a published government comparison table
+    SEED = "seed"  # hand-written
+
+
 class CrosswalkRow(BaseModel):
     old: str | None
     new: list[str] = Field(default_factory=list)
     subject: str
     mapping_type: MappingType
-    verified: bool = False
+    source: RowSource = RowSource.SEED
+    corroborated: bool = False  # a second, independent official table pairs the same sections
+    note: str = ""  # the source table's summary of what changed
+    verified: bool = False  # reviewed by a lawyer (none are)
+
+    @property
+    def caution(self) -> str | None:
+        """Why this row should not be taken as settled, or None if two official tables agree."""
+        label = f"{self.old or '(new)'}→{self.new or '(none)'}"
+        if self.source == RowSource.SEED:
+            return f"{label}: hand-written crosswalk row, not from an official table."
+        if not self.corroborated:
+            return f"{label}: from one official table only; the second table does not confirm it."
+        return None
+
+
+class TableSource(BaseModel):
+    key: str
+    role: str
+    publisher: str
+    url: str
+    sha256: str
 
 
 class Crosswalk(BaseModel):
     version: str
     transition_date: date
+    built_at: date | None = None
+    sources: list[TableSource] = Field(default_factory=list)
     rows: list[CrosswalkRow]
 
     def model_post_init(self, _ctx: object) -> None:
@@ -51,14 +79,61 @@ class Crosswalk(BaseModel):
                 raise ValueError(f"{row.new}: new-offence rows must have no old section")
 
     def forward(self, old_section: str) -> CrosswalkRow | None:
-        """Look up the new-law counterpart(s) of an old-law section id, e.g. 'IPC:420'."""
+        """Look up the new-law counterpart(s) of an old-law section id, e.g. 'IPC:420'.
+
+        Falls back sensibly across sub-section levels: 'CrPC:156(3)' uses the 'CrPC:156' row
+        when the tables map only the whole section, and 'IPC:376' combines the rows for
+        'IPC:376(1)', 'IPC:376(2)', … when the tables map it sub-section by sub-section.
+        """
         key = normalise_section_id(old_section)
-        return next((r for r in self.rows if r.old == key), None)
+        exact = next((r for r in self.rows if r.old == key), None)
+        if exact:
+            return exact
+        parts = [r for r in self.rows if r.old and r.old.startswith(key + "(")]
+        if parts:
+            return _combine(key, parts)
+        if "(" in key:
+            return self.forward(key[: key.rfind("(")])
+        return None
 
     def backward(self, new_section: str) -> list[CrosswalkRow]:
-        """All old-law rows that map into a new-law section id (several for merged sections)."""
+        """All old-law rows that map into a new-law section id (several for merged sections).
+
+        'BNS:103' also finds rows for 'BNS:103(1)'; 'BNSS:175(3)' finds a 'BNSS:175' row.
+        """
         key = normalise_section_id(new_section)
-        return [r for r in self.rows if key in r.new]
+        exact = [r for r in self.rows if key in r.new]
+        if exact:
+            return exact
+        children = [r for r in self.rows if any(n.startswith(key + "(") for n in r.new)]
+        if children:
+            return children
+        if "(" in key:
+            return self.backward(key[: key.rfind("(")])
+        return []
+
+
+def _combine(key: str, parts: list[CrosswalkRow]) -> CrosswalkRow:
+    new = list(dict.fromkeys(n for r in parts for n in r.new))
+    types = {r.mapping_type for r in parts}
+    if not new:
+        mtype = MappingType.REPEALED
+    elif len(types) == 1:
+        mtype = types.pop()
+    elif len({n.split("(")[0] for n in new}) > 1:
+        mtype = MappingType.SPLIT
+    else:
+        mtype = MappingType.MODIFIED
+    return CrosswalkRow(
+        old=key,
+        new=new,
+        subject="; ".join(dict.fromkeys(r.subject for r in parts)),
+        mapping_type=mtype,
+        source=min((r.source for r in parts), key=lambda s: s != RowSource.SEED),
+        corroborated=all(r.corroborated for r in parts),
+        note=" | ".join(dict.fromkeys(r.note for r in parts if r.note)),
+        verified=all(r.verified for r in parts),
+    )
 
 
 def normalise_section_id(raw: str) -> str:

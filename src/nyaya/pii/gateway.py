@@ -7,7 +7,11 @@ or not at all. The integrity gate instead fails if the output
   1. contains a token that never appeared in the input (invented or altered token),
   2. contains a malformed token (``{{person_1}}``, ``{{PERSON_1}``, ``{ {PERSON_1}}`` …),
   3. omits a token the caller marked as required (e.g. the parties), or
-  4. contains raw PII detected by the recognizers (re-identification leak).
+  4. contains raw PII: an identifier pattern (Aadhaar, PAN, phone …) or any original value
+     that the gateway masked in the input (a client's name or address re-appearing).
+
+Names are checked by value, not by the name finder: an answer quoting "Mr. Justice Khanna"
+from a retrieved judgment is not a leak, but "Ramesh Kumar" after he was masked is.
 """
 
 from __future__ import annotations
@@ -48,13 +52,13 @@ def anonymize(text: str, existing: dict[str, str] | None = None) -> Anonymizatio
     matches: list[Match] = find_pii(text)
     out, last = [], 0
     for m in matches:
-        if m.text in reverse:
-            tok = reverse[m.text]
+        if m.value in reverse:
+            tok = reverse[m.value]
         else:
             counters[m.entity] += 1
             tok = f"{{{{{m.entity}_{counters[m.entity]}}}}}"
-            mapping[tok] = m.text
-            reverse[m.text] = tok
+            mapping[tok] = m.value
+            reverse[m.value] = tok
         out.append(text[last : m.start])
         out.append(tok)
         last = m.end
@@ -81,7 +85,10 @@ class IntegrityReport(BaseModel):
 
 
 def check_integrity(
-    input_text: str, output_text: str, required: set[str] | None = None
+    input_text: str,
+    output_text: str,
+    required: set[str] | None = None,
+    vault: dict[str, str] | None = None,
 ) -> IntegrityReport:
     allowed = set(token_inventory(input_text))
     used = set(token_inventory(output_text))
@@ -94,7 +101,13 @@ def check_integrity(
         }
     )
     missing = sorted((required or set()) - used)
-    leaks = sorted({m.entity for m in find_pii(output_text)})
+    leaks_found = {m.entity for m in find_pii(output_text, contextual=False)}
+    for tok, original in (vault or {}).items():
+        if len(original) >= 3 and re.search(
+            rf"(?<!\w){re.escape(original)}(?!\w)", output_text, re.I
+        ):
+            leaks_found.add(tok.strip("{}").rpartition("_")[0])
+    leaks = sorted(leaks_found)
     return IntegrityReport(
         preserved=not (invented or malformed or missing or leaks),
         invented_tokens=invented,

@@ -56,7 +56,13 @@ def test_pre_transition_pending_proceeding_is_all_old() -> None:
     assert d.primary_acts == ["IPC", "CrPC", "IEA"]
     assert d.crosswalk_required
     assert d.mapped_sections[0].new == ["BNS:318(4)"]
-    assert any("not yet SME-verified" in w for w in d.warnings)
+    # two official tables agree on IPC 420 → BNS 318(4), so no provenance caution
+    assert not any("official table" in w for w in d.warnings)
+
+
+def test_single_source_row_is_flagged() -> None:
+    d = decide_regime(facts(date(2023, 3, 10), date(2023, 4, 2)), ["IPC 416"])
+    assert any("one official table only" in w for w in d.warnings)
 
 
 def test_old_offence_new_fir_is_ipc_with_bnss_procedure() -> None:
@@ -79,3 +85,14 @@ def test_split_mapping_warns_and_block_renders() -> None:
     assert any("split mapping" in w for w in d.warnings)
     block = render_regime_block(d)
     assert "PRIMARY ACTS: IPC, CrPC, IEA" in block and "BNS:85, BNS:86" in block
+
+
+def test_pre_transition_fir_dates_an_undated_offence() -> None:
+    # an offence precedes its FIR, so an FIR before 1 July 2024 means IPC even with no offence date
+    d = decide_regime(facts(fir=date(2023, 2, 10)))
+    assert (d.substantive, d.procedure) == (Regime.OLD, Regime.OLD)
+    assert not d.needs_review
+
+
+def test_post_transition_fir_alone_does_not_date_the_offence() -> None:
+    assert decide_regime(facts(fir=date(2024, 9, 1))).substantive == Regime.REVIEW

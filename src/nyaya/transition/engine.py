@@ -74,7 +74,16 @@ def decide_regime(
     warnings: list[str] = []
 
     offence = facts.first(DateKind.OFFENCE)
-    if offence is None:
+    fir = facts.first(DateKind.FIR)
+    if offence is None and fir is not None and fir.value < TRANSITION_DATE:
+        # An offence is committed before its FIR is registered, so a pre-transition FIR
+        # dates the offence before 1 July 2024 too, even when the brief gives no offence date.
+        substantive = Regime.OLD
+        reasons.append(
+            f"No offence date given, but the FIR was registered on {fir.value}, before "
+            f"{TRANSITION_DATE}, so the offence was too: IPC applies."
+        )
+    elif offence is None:
         substantive = Regime.REVIEW
         warnings.append("No offence date found in brief; regime cannot be decided.")
     elif offence.end is not None and offence.value < TRANSITION_DATE <= offence.end:
@@ -90,7 +99,6 @@ def decide_regime(
         substantive = Regime.NEW
         reasons.append(f"Offence date {offence.value} is on/after {TRANSITION_DATE}: BNS applies.")
 
-    fir = facts.first(DateKind.FIR)
     pending = facts.proceeding_pending_before_transition
     if pending is None and fir is not None:
         pending = fir.value < TRANSITION_DATE
@@ -125,8 +133,8 @@ def decide_regime(
         if not rows:
             warnings.append(f"{sid}: no crosswalk row; mapping must be researched manually.")
         for r in rows:
-            if not r.verified:
-                warnings.append(f"{r.old or '(new)'}→{r.new}: crosswalk row not yet SME-verified.")
+            if r.caution:
+                warnings.append(r.caution)
             if r.mapping_type.value in {"split", "merged", "replaced", "repealed", "new"}:
                 warnings.append(
                     f"{r.old or '(new)'}→{r.new or '(none)'} is a {r.mapping_type.value} mapping; "
@@ -196,6 +204,8 @@ def render_regime_block(decision: RegimeDecision) -> str:
             f"  {row.old or '(none)'} → {', '.join(row.new) or '(none)'} "
             f"[{row.mapping_type.value}] {row.subject}"
         )
+        if row.note:
+            lines.append(f"    change (official comparison table): {row.note}")
     for w in decision.warnings:
         lines.append(f"! {w}")
     lines.append("</regime_decision>")

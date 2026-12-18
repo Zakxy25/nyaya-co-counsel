@@ -11,8 +11,9 @@ found, and then checks every section and citation in the answer before showing i
 
 ![Case analysis: a home-buyer brief answered with RERA sections 18(1) and 19(4)](docs/images/case-answer.png)
 
-> **Research project, not legal advice.** The legal rules and the IPC→BNS section mappings are
-> seed data that no lawyer has verified yet, and a 7B model still makes legal mistakes.
+> **Research project, not legal advice.** No lawyer has reviewed it. The old-law → new-law
+> section mappings are copied from official government tables and cross-checked by code; the
+> date rules are the author's reading of the Acts; and a 7B model still makes legal mistakes.
 
 ---
 
@@ -29,9 +30,9 @@ checks can push a small open model that runs locally, with no client data leavin
 |---|---|
 | **Case analysis** | Turns the facts of a matter into ISSUE / RULE / APPLICATION / CONCLUSION / ACTION ITEMS, with every rule cited to a retrieved section `[S1]` or judgment paragraph `[J2]` and linked to India Code or the judgment PDF. |
 | **Questions** | Short, sourced answers to questions like *"what is anticipatory bail?"*; greetings are answered instantly without calling the model. |
-| **Old law vs new law** | A rule engine reads offence and FIR dates from the brief and decides whether the IPC or the BNS applies (and, separately, CrPC/BNSS and Evidence Act/BSA), then maps sections across with a crosswalk table. |
+| **Old law vs new law** | A rule engine reads offence and FIR dates from the brief and decides whether the IPC or the BNS applies (and, separately, CrPC/BNSS and Evidence Act/BSA), then maps sections across with a 1,329-row crosswalk built from official government comparison tables, covering every BNS, BNSS and BSA section. |
 | **Answer checks** | Rejects sections that weren't retrieved, Acts that aren't in the sources, time limits and amounts with no source, old-law matters answered under the new law, and law-report citations it can't verify. Failed answers are shown as marked drafts with the failures listed, or withheld in strict mode. |
-| **Privacy** | Phone numbers and ID numbers (Aadhaar, PAN, …) are replaced with placeholders before the model sees the text, and restored only in the UI. |
+| **Privacy** | Names, companies, addresses, emails, phone numbers and ID numbers (Aadhaar, PAN, GSTIN, …) are replaced with placeholders before the model sees the text, and restored only in the UI. |
 
 <table>
 <tr>
@@ -74,6 +75,21 @@ lawyer-labelled gold data. Reproduce with `make eval-retrieval`.*
 parses into the IRAC structure. The model is told to cite passages by ID only; law-report
 citations it writes itself are stripped.
 
+**Old law → new law.** The crosswalk is generated, not hand-written
+(`python -m nyaya.ingestion.crosswalk_tables`, [ADR 0004](docs/adr/0004-crosswalk-from-official-tables.md)).
+It is parsed from the section-by-section comparison tables of the Central Academy for Police
+Training, Bhopal (BPR&D, Ministry of Home Affairs), and every row is checked two ways: against
+Uttar Pradesh Police's independent tables, and against the official text of the new Act.
+
+| Crosswalk | Old sections mapped | Confirmed by both tables | New-Act sections covered |
+|---|---|---|---|
+| IPC → BNS | 538 | 525 | 358 / 358 |
+| CrPC → BNSS | 546 | 546 | 531 / 531 |
+| Evidence Act → BSA | 179 | 179 | 170 / 170 |
+
+It also lists 33 new provisions with no old counterpart and 33 omitted old sections (e.g. IPC
+124A, 309, 377, 497). Rows only one table supports are flagged in the answer.
+
 **Verification.** Deterministic Python checks, no second model. Answer checks are listed in
 [docs/design-notes.md](docs/design-notes.md) with the failure that motivated each one.
 
@@ -83,6 +99,7 @@ citations it writes itself are stripped.
 |---|---|---|
 | [India Code](https://www.indiacode.nic.in) (Govt. of India) | Official text of BNS, BNSS, BSA (2023), IT Act 2000, IBC 2016, Companies Act 2013, RERA 2016, Consumer Protection Act 2019 | Government of India legislative text |
 | [Indian Supreme Court Judgments](https://registry.opendata.aws/indian-supreme-court-judgments/) (AWS Open Data, Dattam Labs) | 2,532 judgments from 2016–2026 that apply those Acts or the IPC, CrPC and Evidence Act | CC-BY-4.0 |
+| CAPT Bhopal (BPR&D, MHA); Uttar Pradesh Police | IPC↔BNS, CrPC↔BNSS, IEA↔BSA comparison tables (URLs and SHA-256 in `crosswalk.yaml`) | Government publications |
 
 The repealed IPC, CrPC and Evidence Act are covered through the crosswalk; India Code no longer
 publishes their text. Pre-2023 judgments are OCR scans and can contain recognition errors.
@@ -124,7 +141,7 @@ A case analysis takes 1–2 minutes on an Apple-silicon laptop; questions take 1
 ## Tests
 
 ```bash
-make ci   # ruff, mypy --strict, 153 pytest tests, eval-lite gates on golden examples
+make ci   # ruff, mypy --strict, pytest, eval-lite gates on golden examples
 ```
 
 Tests run against a mock LLM, so CI needs no model or GPU. They also cover a real Qwen answer
@@ -136,10 +153,10 @@ that should be refused, and the old/new-law edge cases.
 src/nyaya/
   pipeline.py        end-to-end case analysis
   intake.py, chat.py greeting / question / case routing and quick answers
-  ingestion/         India Code and Supreme Court corpus builders
+  ingestion/         India Code, Supreme Court and crosswalk-table builders
   retrieval/         BM25, dense index, hybrid RRF fusion, query rewriting
   transition/        old-vs-new-law regime engine, limitation rules
-  knowledge/         IPC↔BNS crosswalk, relief→provision table (YAML seed data)
+  knowledge/         old→new law crosswalk (generated), relief→provision table
   generation/        prompts and the Ollama client
   verify/            IRAC, citation, Act-name, grounding and metrics checks
   pii/               masking gateway
@@ -151,15 +168,20 @@ docs/                proposal, ADRs, design notes
 
 ## Limitations and next steps
 
-- **No lawyer has verified it.** The crosswalk, the relief table and the regime rules are seed
-  data marked `verified: false`.
+- **No lawyer has reviewed it.** The crosswalk is a cross-checked copy of official tables, but
+  the regime rules, limitation rules and relief table are the author's reading of the Acts.
 - **The model makes behavioural mistakes** the checks can't catch, such as advice that is wrong
   but cites real sections. The planned fix is **LoRA fine-tuning** of Qwen 2.5 per domain
   (designed in [docs/proposal.md](docs/proposal.md) §10, config in `configs/train/`). This is
   blocked on a verified training set and a 24 GB+ GPU.
 - **Supreme Court only**: no High Court judgments yet, and few RERA or consumer cases among the
   judgments.
-- **Names must be anonymised by hand**: only ID and phone numbers are detected automatically.
+- **Name detection is rule-based.** Names are found from cues such as Mr./Smt., S/o, "the
+  accused …" or "one …"; a name with no cue ("Ramesh went home") is missed, so anonymise
+  briefs before pasting real client data.
+- **Eight Acts only.** Every section of those Acts is in the corpus, but Indian law has 800+
+  central Acts and thousands of state Acts; the rest (Constitution, CPC, Contract Act, NI Act,
+  …) are out of scope, and the answer checks reject sections from them.
 
 ## Author
 
