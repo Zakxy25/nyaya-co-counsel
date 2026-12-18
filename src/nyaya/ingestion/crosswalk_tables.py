@@ -172,7 +172,7 @@ def extract_rows(pdf: Path) -> list[list[str]]:
     import pymupdf
 
     rows: list[list[str]] = []
-    with pymupdf.open(pdf) as doc:  # type: ignore[no-untyped-call]
+    with pymupdf.open(pdf) as doc:  # type: ignore[no-untyped-call,unused-ignore]
         for page in doc:
             for table in page.find_tables().tables:
                 for r in table.extract():

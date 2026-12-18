@@ -79,3 +79,28 @@ def test_old_law_name_of_a_retrieved_section_is_accepted() -> None:
     llm = FakeChat("Regular bail is under Section 483 BNSS [S1], formerly Section 439 CrPC.")
     out = answer("what is regular bail?", llm, BailRetriever())
     assert not out.cautions
+
+
+def test_chat_counterparts_ignore_acts_outside_the_crosswalk() -> None:
+    from nyaya.chat import old_law_counterparts
+    from nyaya.knowledge.crosswalk import load_crosswalk
+    from nyaya.retrieval.memory import Document, InMemoryRetriever
+
+    docs = [
+        Document(
+            canonical_id="ITA:66D",
+            title="IT Act Section 66D",
+            text="cheating by personation using computer resource",
+            kind="S",
+            acts=["ITA"],
+        ),
+        Document(
+            canonical_id="BNS:318(4)",
+            title="BNS Section 318(4)",
+            text="cheating and dishonestly inducing delivery of property",
+            kind="S",
+            acts=["BNS"],
+        ),
+    ]
+    ctx = InMemoryRetriever(docs).retrieve("cheating", k=5)
+    assert "IPC:420" in old_law_counterparts(ctx, load_crosswalk())

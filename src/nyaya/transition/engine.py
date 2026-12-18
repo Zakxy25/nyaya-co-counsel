@@ -23,8 +23,8 @@ from nyaya.knowledge.crosswalk import (
     NEW_TO_OLD_ACT,
     Crosswalk,
     CrosswalkRow,
+    crosswalk_id_or_none,
     load_crosswalk,
-    normalise_section_id,
 )
 
 TRANSITION_DATE = date(2024, 7, 1)
@@ -123,7 +123,13 @@ def decide_regime(
 
     mapped: list[CrosswalkRow] = []
     for raw in sections_in_issue or []:
-        sid = normalise_section_id(raw)
+        sid = crosswalk_id_or_none(raw)
+        if sid is None:
+            warnings.append(
+                f"{raw!r} is not an IPC, CrPC, Evidence Act, BNS, BNSS or BSA section; "
+                "it has no old/new-law mapping."
+            )
+            continue
         act = sid.split(":")[0]
         if act in NEW_TO_OLD_ACT:
             rows = cw.backward(sid)

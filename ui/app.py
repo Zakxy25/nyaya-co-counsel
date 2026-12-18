@@ -192,7 +192,8 @@ def _use_example(brief: str, secs: str) -> None:
 
 DISCLAIMER = (
     "AI-assisted first draft for advocates. Every answer must be reviewed before it is relied "
-    "on; legal rules and section mappings are seed data, not yet verified by a legal expert."
+    "on. Section mappings come from official government tables; no lawyer has reviewed them "
+    "or the date rules."
 )
 
 # Read the input first (the box is pinned to the bottom wherever it is created), so the

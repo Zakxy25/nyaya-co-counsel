@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from nyaya.analyzer.extract import analyze
 from nyaya.common.schemas import ContextBundle, IRACAnswer, SystemQualityMetrics
 from nyaya.generation.llm import LLMClient, Message, build_messages, repair_message
-from nyaya.knowledge.crosswalk import normalise_section_id
+from nyaya.knowledge.crosswalk import crosswalk_id_or_none
 from nyaya.knowledge.reliefs import load_reliefs
 from nyaya.pii.gateway import IntegrityReport, anonymize, check_integrity, token_inventory
 from nyaya.retrieval.memory import Retriever
@@ -95,7 +95,7 @@ class Pipeline:
         if rd.domain.value in {"criminal", "mixed"}:
             # What the client asks for ("quash the FIR") implies a provision the brief does
             # not name; it joins the sections in issue so the crosswalk maps it.
-            given = {normalise_section_id(x) for x in sections_in_issue or []}
+            given = {crosswalk_id_or_none(x) for x in sections_in_issue or []}
             implied = [r for r in load_reliefs().match(safe_brief) if r.section not in given]
             for r in implied:
                 note = "" if r.verified else " (relief table row not yet SME-verified)"

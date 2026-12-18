@@ -102,3 +102,12 @@ def test_up_old_refs() -> None:
     assert up_old_refs("357B. Compensation in addition to fine under section 326", "CrPC") == [
         "CrPC:357B"
     ]
+
+
+def test_other_acts_have_no_mapping_instead_of_crashing() -> None:
+    # keyword search can retrieve IT Act 66D for a cheating question; the chat path looks up
+    # every retrieved statute in the crosswalk
+    cw = load_crosswalk()
+    assert cw.backward("ITA:66D") == []
+    assert cw.backward("CA2013:447") == []
+    assert cw.forward("RERA:18(1)") is None

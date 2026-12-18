@@ -205,7 +205,7 @@ def iter_tar_pdfs(tar_path: Path) -> Iterator[tuple[str, bytes]]:
 def pdf_text(data: bytes) -> str:
     import pymupdf
 
-    with pymupdf.open(stream=data, filetype="pdf") as doc:  # type: ignore[no-untyped-call]
+    with pymupdf.open(stream=data, filetype="pdf") as doc:  # type: ignore[no-untyped-call,unused-ignore]
         return "\n".join(str(p.get_text()) for p in doc)
 
 

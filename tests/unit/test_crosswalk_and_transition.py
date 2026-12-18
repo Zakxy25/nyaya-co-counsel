@@ -96,3 +96,9 @@ def test_pre_transition_fir_dates_an_undated_offence() -> None:
 
 def test_post_transition_fir_alone_does_not_date_the_offence() -> None:
     assert decide_regime(facts(fir=date(2024, 9, 1))).substantive == Regime.REVIEW
+
+
+def test_sections_from_other_acts_warn_instead_of_crashing() -> None:
+    d = decide_regime(facts(date(2025, 3, 10)), ["RERA 18", "IT Act 66D", "BNS 318(4)"])
+    assert sum("has no old/new-law mapping" in w for w in d.warnings) == 2
+    assert any("BNS:318(4)" in r.new for r in d.mapped_sections)

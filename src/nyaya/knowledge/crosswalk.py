@@ -85,7 +85,9 @@ class Crosswalk(BaseModel):
         when the tables map only the whole section, and 'IPC:376' combines the rows for
         'IPC:376(1)', 'IPC:376(2)', … when the tables map it sub-section by sub-section.
         """
-        key = normalise_section_id(old_section)
+        key = crosswalk_id_or_none(old_section)
+        if key is None:
+            return None
         exact = next((r for r in self.rows if r.old == key), None)
         if exact:
             return exact
@@ -101,7 +103,9 @@ class Crosswalk(BaseModel):
 
         'BNS:103' also finds rows for 'BNS:103(1)'; 'BNSS:175(3)' finds a 'BNSS:175' row.
         """
-        key = normalise_section_id(new_section)
+        key = crosswalk_id_or_none(new_section)
+        if key is None:
+            return []
         exact = [r for r in self.rows if key in r.new]
         if exact:
             return exact
@@ -111,6 +115,14 @@ class Crosswalk(BaseModel):
         if "(" in key:
             return self.backward(key[: key.rfind("(")])
         return []
+
+
+def crosswalk_id_or_none(raw: str) -> str | None:
+    """Canonical id, or None for a section of an Act the crosswalk does not cover (IT Act …)."""
+    try:
+        return normalise_section_id(raw)
+    except ValueError:
+        return None
 
 
 def _combine(key: str, parts: list[CrosswalkRow]) -> CrosswalkRow:
