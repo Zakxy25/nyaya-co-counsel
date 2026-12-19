@@ -76,7 +76,9 @@ def side_label(text: str) -> None:
     st.markdown(f'<div class="ny-side-label">{text}</div>', unsafe_allow_html=True)
 
 
-@st.cache_resource
+@st.cache_resource(
+    show_spinner="Loading the Acts and judgments… the first start takes about 15 seconds."
+)
 def get_retriever(
     paths: tuple[Path, ...], mode: str, base_url: str
 ) -> tuple[Retriever, int, str | None]:
@@ -173,11 +175,7 @@ with st.sidebar:
     ):
         st.warning(f"Run `ollama pull {EMBED_MODEL}` for hybrid search. Using keyword only.")
         search_mode = SEARCH_MODES[1]
-    retriever, n_docs, fallback = get_retriever(corpus_paths, search_mode, base_url)
-    if fallback:
-        st.warning(f"Using keyword-only search. {fallback}")
-    st.caption(f"{n_docs:,} passages from " + ", ".join(f"`{p.name}`" for p in corpus_paths))
-    st.caption(corpus_note)
+    corpus_info = st.container()  # filled in once the corpus has loaded, below
 
 # ---------------------------------------------------------------- header
 if "history" not in st.session_state:
@@ -275,6 +273,16 @@ for turn in st.session_state.history:
             render_result(turn["result"])
         else:
             st.error(turn["error"])
+
+# ---------------------------------------------------------------- corpus
+# Loaded after the page is drawn: the first load takes ~15 s, and loading any earlier leaves the
+# main area blank until it finishes.
+retriever, n_docs, fallback = get_retriever(corpus_paths, search_mode, base_url)
+with corpus_info:
+    if fallback:
+        st.warning(f"Using keyword-only search. {fallback}")
+    st.caption(f"{n_docs:,} passages from " + ", ".join(f"`{p.name}`" for p in corpus_paths))
+    st.caption(corpus_note)
 
 # ---------------------------------------------------------------- input
 if typed or pending:
